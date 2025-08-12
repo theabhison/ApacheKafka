@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka</title>
+</head>
+<body>
+     <p>
+        If you downloaded Kafka 4.0.0, there’s no ZooKeeper included anymore — Kafka now runs in KRaft mode.
+So if you try to run:
+
+cmd
+Copy
+Edit
+bin\windows\zookeeper-server-start.bat config\zookeeper.properties
+…you’ll get “file not found” because that .bat doesn’t exist in Kafka 4.x.
+
+You have two options:
+
+Option 1 – Use Kafka 3.4.x or older (comes with ZooKeeper)
+Download Kafka 3.4.0 (last version with bundled ZooKeeper)
+
+Kafka 3.4.0 Download Link → choose Scala 2.13 → .tgz or .zip
+
+Extract to a short path, e.g., C:\kafka.
+
+Start ZooKeeper:
+
+cmd
+Copy
+Edit
+cd C:\kafka
+.\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties
+Leave that running — open another terminal to start Kafka:
+
+cmd
+Copy
+Edit
+.\bin\windows\kafka-server-start.bat .\config\server.properties
+Option 2 – Install ZooKeeper separately
+If you must use Kafka 4.x but still need ZooKeeper for legacy code:
+
+Download ZooKeeper
+
+https://zookeeper.apache.org/releases.html → choose latest stable (e.g., 3.9.x).
+
+Extract to a folder, e.g., C:\zookeeper.
+
+In C:\zookeeper\conf, rename zoo_sample.cfg to zoo.cfg.
+
+Start ZooKeeper:
+
+c
+Copy
+Edit
+cd C:\zookeeper
+.\bin\zkServer.cmd
+Then run your Kafka server with:
+
+cmd
+Copy
+Edit
+.\bin\windows\kafka-server-start.bat .\config\server.properties
+💡 If you’re just starting fresh and don’t have to support old setups, skip ZooKeeper and run Kafka in KRaft mode (no ZooKeeper at all). It’s the default in 4.x and much simpler.
+
+Do you want me to make you a side-by-side guide for running Kafka with ZooKeeper vs. KRaft mode so you can choose? That way you’ll know both approaches.
+
+
+
+
+
+
+
+
+
+Ask ChatGPT
+
+     </p>
+</body>
+</html>
